@@ -13,6 +13,7 @@
     <span class="brand">Bench Works</span>
     <nav>
       <a href="#product">Product</a>
+      <a href="#demo">Demo</a>
       <a href="#pay">Pay</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -27,6 +28,7 @@
       <p class="lede">CSV Cleanup Kit is a single-file Python 3 tool for the exports your CRM, form builder, or shop backend hands you: stray spaces, blank rows, duplicate lines, mixed-case emails. No dependencies. No install. One command.</p>
       <div class="cta">
         <a class="btn primary" href="#pay">Buy now — $9</a>
+        <a class="btn ghost" href="#demo">Try it in the browser</a>
         <a class="btn ghost" href="#product">What's inside</a>
       </div>
     </div>
@@ -58,6 +60,40 @@
         <img src="assets/product_cover.png" alt="CSV Cleanup Kit cover">
         <figcaption>Delivered as <code>package.zip</code> by email after payment confirms.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="demo" class="section alt">
+    <div class="wrap">
+      <h2>Try it in your browser</h2>
+      <p class="lede narrow">Paste a messy CSV, tick the options, and see exactly what the script does. Same rules as <code>clean_data.py</code>, running locally in this page — nothing is uploaded.</p>
+      <div class="demo-grid">
+        <div>
+          <label class="demo-label" for="demo-in">Input CSV</label>
+          <textarea id="demo-in" class="demo-box" spellcheck="false" autocomplete="off">Name,Email,Phone
+ John Doe , john.doe@example.com , 123-456-7890 
+Jane Smith,  JANE.SMITH@Example.com , 098-765-4321
+,,
+John Doe, john.doe@example.com, 123-456-7890
+ Alice Jones , alice.jones@example.com , 111-222-3333
+Bob Brown, bob.brown@example.com, 444-555-6666
+   ,   ,
+Carol White, carol.white@EXAMPLE.com , 777-888-9999
+</textarea>
+        </div>
+        <div>
+          <label class="demo-label" for="demo-out">Clean output</label>
+          <textarea id="demo-out" class="demo-box" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="demo-opts">
+        <label><input type="checkbox" id="demo-dedupe" checked> --dedupe</label>
+        <label><input type="checkbox" id="demo-lower" checked> --lower-emails</label>
+        <button class="btn primary" id="demo-run" type="button">Clean CSV</button>
+        <button class="btn ghost" id="demo-copy" type="button">Copy output</button>
+        <span class="note" id="demo-stats" aria-live="polite"></span>
+      </div>
+      <p class="note demo-foot">The downloaded script does the same thing on files of any size, from the command line. <a href="#pay">Get it for $9</a>.</p>
     </div>
   </section>
 
@@ -143,6 +179,7 @@
 <footer class="foot">
   <div class="wrap">Bench Works · <a href="mailto:alexcarter.ops@tutamail.com">alexcarter.ops@tutamail.com</a> · <a href="https://dev.to/benchworks">dev.to/benchworks</a> · <a href="https://mastodon.social/@benchworks">Mastodon</a></div>
 </footer>
+<script src="demo.js"></script>
 <script src="pay.js"></script>
 </body>
 </html>
