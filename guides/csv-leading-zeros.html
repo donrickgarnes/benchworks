@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV leading zeros: stop 00721 becoming 721 — Excel, pandas, openpyxl | Bench Works</title>
+<meta name="description" content="Why CSV parsers strip leading zeros from SKUs, zip codes and account numbers, and how to keep them intact in Excel, Google Sheets, pandas, the Python csv module and openpyxl.">
+<link rel="canonical" href="https://donrickgarnes.github.io/benchworks/guides/csv-leading-zeros.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bench Works">
+<meta property="og:title" content="CSV leading zeros: stop 00721 becoming 721">
+<meta property="og:description" content="Keep SKUs, zip codes and account numbers intact when reading and writing CSV in Excel, pandas, Python and openpyxl.">
+<meta property="og:url" content="https://donrickgarnes.github.io/benchworks/guides/csv-leading-zeros.html">
+<meta property="og:image" content="https://donrickgarnes.github.io/benchworks/assets/product_cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CSV leading zeros: stop 00721 becoming 721",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {"@type": "Organization", "name": "Bench Works"},
+  "publisher": {"@type": "Organization", "name": "Bench Works"},
+  "mainEntityOfPage": "https://donrickgarnes.github.io/benchworks/guides/csv-leading-zeros.html"
+}
+</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../" style="text-decoration:none">Bench Works</a>
+    <nav>
+      <a href="../#product">Product</a>
+      <a href="../#demo">Demo</a>
+      <a href="../#pay">Pay</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap article">
+      <p class="kicker">Data cleaning</p>
+      <h1>CSV leading zeros: stop 00721 becoming 721</h1>
+      <p class="meta">Published 2026-12-28 · Bench Works</p>
+
+      <p>CSV is plain text. It has no column types. The parser on the other end looks at <code>00721</code>, decides the column is numeric, converts it to the number 721, and the zeros are gone before you ever see the file. Spreadsheets, pandas and database importers all do this.</p>
+      <p>The damage is quiet: two different SKUs collapse into one, zip codes lose their region, account numbers become ambiguous. Once the zero is dropped in an intermediate file, no later step can know how many zeros were there. Force the column to text at read time.</p>
+
+      <h2>Excel</h2>
+      <ol>
+        <li>Go to <strong>Data → From Text/CSV</strong>, pick the file, click <strong>Transform Data</strong>.</li>
+        <li>Select the identifier column(s). <strong>Home → Data Type: Any → Text</strong> (the type icon sits at the left of the column header).</li>
+        <li>Set <strong>Data → Close &amp; Load</strong>. The values arrive as <code>00721</code>.</li>
+      </ol>
+      <p>For a CSV that is already open and has lost its zeros, select the column, set the number format to Text, and re-import — or rebuild the value with a formula: <code>=TEXT(A2,"00000")</code>. The leading apostrophe (<code>'00721</code>) forces text in a cell you type into, but it does not help during CSV import.</p>
+      <p>Watch the last step: if you later open the clean CSV in Excel by double-clicking, Excel strips the zeros again. Open via From Text/CSV, or keep an <code>.xlsx</code> copy as the working file.</p>
+
+      <h2>Google Sheets</h2>
+      <p>Use <strong>File → Import</strong>, choose the CSV, and set the import type to <strong>Convert text to numbers, dates, and formulas</strong> only for files where that is safe. For identifiers, import first, then format the column as <strong>Format → Number → Plain text</strong> and re-import; or prefix the column before import.</p>
+
+      <h2>pandas</h2>
+      <pre><code>import pandas as pd
+
+df = pd.read_csv("products.csv", dtype={"sku": str, "zip": str}, keep_default_na=False)
+df.to_csv("clean.csv", index=False)</code></pre>
+      <ul>
+        <li><code>dtype={"sku": str}</code> pins just the identifier columns; <code>dtype=str</code> pins everything.</li>
+        <li><code>keep_default_na=False</code> matters too. Without it, pandas treats <code>NA</code>, <code>null</code>, <code>N/A</code> and empty cells as missing and writes the literal string <code>nan</code> when the column is text.</li>
+      </ul>
+
+      <h2>Python csv module</h2>
+      <p>Each field is returned as the exact string from the file — nothing is inferred. <code>00721</code> stays <code>00721</code> unless your code casts it. Read with <code>utf-8-sig</code> to drop the BOM Excel writes, and write with <code>newline=""</code>:</p>
+      <pre><code>import csv
+
+with open("in.csv", newline="", encoding="utf-8-sig") as f, \
+     open("out.csv", "w", newline="", encoding="utf-8") as g:
+    for row in csv.reader(f):
+        g.writerow(row)</code></pre>
+
+      <h2>openpyxl: write XLSX cells as text</h2>
+      <pre><code>from openpyxl import Workbook
+
+wb = Workbook()
+ws = wb.active
+ws["A1"] = "SKU"
+ws["A2"] = "00721"
+ws["A2"].number_format = "@"   # Text
+wb.save("out.xlsx")</code></pre>
+      <p>Setting the value to a string alone may not be enough once Excel opens the file — the <code>@</code> number format is what tells Excel to treat the cell as text.</p>
+
+      <h2>JSON and databases</h2>
+      <p>Converting CSV to JSON with an intermediate table type or a numeric cast turns <code>"00721"</code> into <code>721</code>. Keep identifier columns as strings in the schema (<code>TEXT</code> / <code>VARCHAR</code>), and if a value was already truncated, pad it back only when the width is known: <code>value.zfill(5)</code>.</p>
+
+      <h2>Quick rule</h2>
+      <p>If a column identifies something — SKU, zip, phone, account, employee number — it is text, even when it is all digits. Fix it at read time, in the first tool that touches the file.</p>
+
+      <div class="cta-box">
+        <h2>CSV Cleanup Kit — $9</h2>
+        <p>A single-file, dependency-free Python 3 CLI that trims every cell, drops blank rows, lowercases emails, and removes duplicate rows in one command. It keeps your header and writes UTF-8 CSV. Try the browser demo first.</p>
+        <p><a class="btn primary" href="../#demo">Try the browser demo</a> <a class="btn ghost" href="../#pay">Get it for $9</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Bench Works · <a href="mailto:alexcarter.ops@tutamail.com">alexcarter.ops@tutamail.com</a> · <a href="https://benchworks.sell.app/product/csv-cleanup-kit">SellApp checkout</a> · <a href="../">Home</a></div>
+</footer>
+</body>
+</html>

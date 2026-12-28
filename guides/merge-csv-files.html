@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to merge multiple CSV files into one — pandas, DuckDB, command line | Bench Works</title>
+<meta name="description" content="Combine many CSV files into one: streaming pandas concat, chunked append for million-row files, DuckDB read_csv_auto, and command-line concat — plus header, encoding, delimiter and leading-zero pitfalls.">
+<link rel="canonical" href="https://donrickgarnes.github.io/benchworks/guides/merge-csv-files.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bench Works">
+<meta property="og:title" content="How to merge multiple CSV files into one">
+<meta property="og:description" content="pandas, chunked appends, DuckDB and command-line recipes for combining CSV files without losing columns or leading zeros.">
+<meta property="og:url" content="https://donrickgarnes.github.io/benchworks/guides/merge-csv-files.html">
+<meta property="og:image" content="https://donrickgarnes.github.io/benchworks/assets/product_cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to merge multiple CSV files into one",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {"@type": "Organization", "name": "Bench Works"},
+  "publisher": {"@type": "Organization", "name": "Bench Works"},
+  "mainEntityOfPage": "https://donrickgarnes.github.io/benchworks/guides/merge-csv-files.html"
+}
+</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../" style="text-decoration:none">Bench Works</a>
+    <nav>
+      <a href="../#product">Product</a>
+      <a href="../#demo">Demo</a>
+      <a href="../#pay">Pay</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="wrap article">
+      <p class="kicker">Data cleaning</p>
+      <h1>How to merge multiple CSV files into one</h1>
+      <p class="meta">Published 2026-12-28 · Bench Works</p>
+
+      <p>There are two different jobs, and the right tool depends on which one you have:</p>
+      <ul>
+        <li><strong>Stacking</strong> — every file has the same columns (monthly exports, one file per store). Add the rows together.</li>
+        <li><strong>Joining</strong> — files hold different columns that share a key (customers.csv + orders.csv). Match rows on that key.</li>
+      </ul>
+      <p>This guide covers stacking, then the pitfalls that bite at a million rows.</p>
+
+      <h2>pandas: small and medium batches</h2>
+      <pre><code>import glob
+import pandas as pd
+
+files = sorted(glob.glob("exports/*.csv"))
+df = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in files], ignore_index=True)
+df.to_csv("merged.csv", index=False)</code></pre>
+      <p>Pass <code>dtype=str</code> for identifier columns, or the whole frame as above, so <code>00721</code> stays <code>00721</code>. <code>ignore_index=True</code> renumbers the index instead of repeating 0..n for every file.</p>
+
+      <h2>Add a source column so rows are traceable</h2>
+      <pre><code>frames = []
+for f in files:
+    part = pd.read_csv(f, dtype=str, keep_default_na=False)
+    part["source_file"] = f
+    frames.append(part)
+pd.concat(frames, ignore_index=True).to_csv("merged.csv", index=False)</code></pre>
+      <p>When a number looks wrong two weeks later, one column tells you which export produced it.</p>
+
+      <h2>Million-row files: stream in chunks</h2>
+      <p>Reading every file into one DataFrame at once needs several times the total file size in RAM. Append chunk by chunk instead:</p>
+      <pre><code>import glob
+import pandas as pd
+
+files = sorted(glob.glob("data/*.csv"))
+first = True
+for f in files:
+    for chunk in pd.read_csv(f, chunksize=200_000, dtype=str, keep_default_na=False):
+        chunk.to_csv("merged.csv", mode="w" if first else "a", header=first, index=False)
+        first = False</code></pre>
+      <p>If some files have a different column order, pass <code>names=COLS</code> (your canonical column list) to every <code>read_csv</code> call and keep <code>header=first</code> on the writer, or reindex each chunk: <code>chunk = chunk.reindex(columns=COLS)</code>.</p>
+
+      <h2>DuckDB: one SQL statement</h2>
+      <p>If <code>duckdb</code> is installed, it reads a glob, unions columns by name, and streams far faster than pandas:</p>
+      <pre><code>import duckdb
+
+duckdb.sql("""
+    COPY (
+        SELECT * FROM read_csv_auto('data/*.csv', union_by_name=true, header=true)
+    ) TO 'merged.csv' (HEADER, DELIMITER ',')
+""")</code></pre>
+      <p><code>union_by_name=true</code> fills missing columns with NULL instead of failing when one file lacks a column. For a quick look: <code>SELECT count(*) FROM read_csv_auto('data/*.csv')</code>.</p>
+
+      <h2>Command line (simple files only)</h2>
+      <p>Linux / macOS / Git Bash, when every file has identical headers and no quoted newlines:</p>
+      <pre><code>head -n 1 data/first.csv &gt; merged.csv
+tail -q -n +2 data/*.csv &gt;&gt; merged.csv</code></pre>
+      <p>PowerShell:</p>
+      <pre><code>$files = Get-ChildItem data\*.csv | Sort-Object Name
+Get-Content $files[0].FullName -TotalCount 1 | Set-Content merged.csv -Encoding utf8
+$files | ForEach-Object { Get-Content $_.FullName | Select-Object -Skip 1 | Add-Content merged.csv -Encoding utf8 }</code></pre>
+      <p>Make sure <code>data/first.csv</code> is not also matched by <code>data/*.csv</code> in the tail command, or its header gets appended a second time.</p>
+
+      <h2>Pitfalls checklist</h2>
+      <ul>
+        <li><strong>Repeated headers mid-file</strong> — concatenating exports that already include header rows leaves header text inside your data. Drop rows where the first column equals the column name.</li>
+        <li><strong>Encoding</strong> — Excel writes <code>utf-8-sig</code> (with BOM) or legacy <code>cp1252</code>; pass <code>encoding=</code> explicitly, or read <code>utf-8-sig</code> to strip the BOM.</li>
+        <li><strong>Delimiter</strong> — semicolon-separated files in much of Europe. Check the first line before assuming commas: <code>sep=";"</code>.</li>
+        <li><strong>Leading zeros / long IDs</strong> — read as text or they turn numeric and lose padding or precision.</li>
+        <li><strong>Trailing newline</strong> — some exports end with an empty line; a final blank record is harmless in CSV but breaks naive line counters.</li>
+      </ul>
+
+      <div class="cta-box">
+        <h2>CSV Cleanup Kit — $9</h2>
+        <p>A single-file, dependency-free Python 3 CLI that trims every cell, drops blank rows, lowercases emails, and removes duplicate rows after a merge — one command. Try the browser demo with your own pasted rows first.</p>
+        <p><a class="btn primary" href="../#demo">Try the browser demo</a> <a class="btn ghost" href="../#pay">Get it for $9</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Bench Works · <a href="mailto:alexcarter.ops@tutamail.com">alexcarter.ops@tutamail.com</a> · <a href="https://benchworks.sell.app/product/csv-cleanup-kit">SellApp checkout</a> · <a href="../">Home</a></div>
+</footer>
+</body>
+</html>
