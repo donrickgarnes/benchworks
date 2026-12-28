@@ -5,6 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bench Works — CSV Cleanup Kit</title>
 <meta name="description" content="CSV Cleanup Kit: a tiny, dependency-free Python 3 tool that trims whitespace, drops blank rows, lowercases emails, and removes duplicate rows from messy CSV exports. $9, paid in crypto.">
+<link rel="canonical" href="https://donrickgarnes.github.io/benchworks/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Bench Works">
+<meta property="og:title" content="CSV Cleanup Kit — clean messy CSV exports in one command">
+<meta property="og:description" content="Single-file Python 3 CLI, standard library only. Trims whitespace, drops blank rows, lowercases emails, removes duplicates. $9, instant crypto checkout.">
+<meta property="og:url" content="https://donrickgarnes.github.io/benchworks/">
+<meta property="og:image" content="https://donrickgarnes.github.io/benchworks/assets/product_cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV Cleanup Kit — clean messy CSV exports in one command">
+<meta name="twitter:description" content="Single-file Python 3 CLI, stdlib only. $9, instant crypto checkout + browser demo.">
+<meta name="twitter:image" content="https://donrickgarnes.github.io/benchworks/assets/product_cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "CSV Cleanup Kit",
+  "description": "Single-file Python 3 tool that trims whitespace, drops blank rows, lowercases emails, and removes duplicate rows from messy CSV exports. Standard library only.",
+  "image": "https://donrickgarnes.github.io/benchworks/assets/product_cover.png",
+  "brand": {"@type": "Brand", "name": "Bench Works"},
+  "offers": {
+    "@type": "Offer",
+    "url": "https://benchworks.sell.app/product/csv-cleanup-kit",
+    "priceCurrency": "USD",
+    "price": "9.00",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. Python 3.8+ and the standard library only."}},
+    {"@type": "Question", "name": "What counts as a duplicate?", "acceptedAnswer": {"@type": "Answer", "text": "Two rows that match exactly after whitespace trimming (and after email lowercasing when --lower-emails is passed) are dropped when --dedupe is set."}},
+    {"@type": "Question", "name": "Does it validate emails or phone numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It cleans formatting. It does not verify addresses or merge columns."}},
+    {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "The first row is treated as the header. Dedupe is whole-row only. Input is UTF-8 (a UTF-8 BOM is tolerated)."}}
+  ]
+}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
