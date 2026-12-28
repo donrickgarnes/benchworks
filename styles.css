@@ -73,3 +73,9 @@ figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
 .demo-opts label { color: var(--muted); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .demo-opts .note { color: var(--muted); font-size: 13px; margin: 0; }
 .demo-foot { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+/* instant checkout panel */
+.instant { background: linear-gradient(135deg, rgba(208,138,74,.12), var(--panel)); border: 1px solid var(--copper); border-radius: 12px; padding: 22px 26px; margin: 0 0 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between; }
+.instant h3 { margin: 0 0 6px; font-size: 20px; }
+.instant p { margin: 0; color: var(--muted); font-size: 15px; }
+.instant .btn { white-space: nowrap; }
