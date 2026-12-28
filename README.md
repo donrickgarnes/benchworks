@@ -22,4 +22,4 @@ python clean_data.py input.csv output.csv --dedupe --lower-emails
 
 ### Payment
 
-Crypto only at the moment (USDT/USDC ERC-20 or Base, BTC, LTC, ETH, SOL). Send $9 equivalent, email the transaction hash to alexcarter.ops@tutamail.com, receive `package.zip` (script, README, sample input, test) by return email. Refund within 7 days if the script fails to run as documented.
+Crypto only at the moment: USDT/USDC (ERC-20 on Ethereum mainnet), ETH (Ethereum mainnet), BTC (Bitcoin), LTC (Litecoin), SOL (Solana). Use only the network matching each address; other networks are not monitored. Send $9 equivalent, email the transaction hash to alexcarter.ops@tutamail.com, receive `package.zip` (script, README, sample input, test) by return email. Refund within 7 days if the script fails to run as documented.
