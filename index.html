@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Works — CSV Cleanup Kit</title>
+<meta name="description" content="CSV Cleanup Kit: a tiny, dependency-free Python 3 tool that trims whitespace, drops blank rows, lowercases emails, and removes duplicate rows from messy CSV exports. $9, paid in crypto.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <span class="brand">Bench Works</span>
+    <nav>
+      <a href="#product">Product</a>
+      <a href="#pay">Pay</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Small tools, built clean.</p>
+      <h1>Messy CSV out.<br>Clean CSV in one command.</h1>
+      <p class="lede">CSV Cleanup Kit is a single-file Python 3 tool for the exports your CRM, form builder, or shop backend hands you: stray spaces, blank rows, duplicate lines, mixed-case emails. No dependencies. No install. One command.</p>
+      <div class="cta">
+        <a class="btn primary" href="#pay">Buy now — $9</a>
+        <a class="btn ghost" href="#product">What's inside</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="product" class="section">
+    <div class="wrap grid2">
+      <div>
+        <h2>CSV Cleanup Kit</h2>
+        <p class="price">$9 <span>USD · one-time · digital download</span></p>
+        <ul class="check">
+          <li>Trims whitespace around every cell in every row</li>
+          <li>Drops completely blank rows</li>
+          <li>Optionally lowercases every cell containing <code>@</code></li>
+          <li>Optionally removes duplicate rows, compared after cleaning</li>
+          <li>Keeps your header row and writes clean UTF-8 CSV</li>
+        </ul>
+        <h3>What you get</h3>
+        <ul class="plain">
+          <li><code>clean_data.py</code> — single-file Python 3 CLI, standard library only</li>
+          <li><code>README.md</code> — usage, flags, examples, limits</li>
+          <li><code>sample_messy.csv</code> — sample input to try it on</li>
+          <li><code>tests/test_clean.py</code> — functional test that prints <code>PASS</code></li>
+        </ul>
+        <pre><code>python clean_data.py input.csv output.csv --dedupe --lower-emails</code></pre>
+      </div>
+      <figure class="cover">
+        <img src="assets/product_cover.png" alt="CSV Cleanup Kit cover">
+        <figcaption>Delivered as <code>package.zip</code> by email after payment confirms.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="pay" class="section alt">
+    <div class="wrap">
+      <h2>Pay with crypto</h2>
+      <p class="lede narrow">Send <strong>$9 USD</strong> in stablecoins (exact) or the equivalent in BTC, LTC, ETH, or SOL. Then email your transaction hash and we send <code>package.zip</code> to your inbox, usually within the hour.</p>
+
+      <div class="methods" id="methods">
+        <article class="method" data-coin="usdt">
+          <h3>USDT <span>ERC-20 · Base</span></h3>
+          <img class="qr" src="assets/qr_usdt.png" alt="USDT address QR">
+          <code class="addr" data-addr>0x861A4AcbF8a2fDCAAC14D6eBd332C55cA0d5B4cE</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Exact amount: 9 USDT</p>
+        </article>
+        <article class="method" data-coin="usdc">
+          <h3>USDC <span>ERC-20 · Base</span></h3>
+          <img class="qr" src="assets/qr_usdc.png" alt="USDC address QR">
+          <code class="addr" data-addr>0x861A4AcbF8a2fDCAAC14D6eBd332C55cA0d5B4cE</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Exact amount: 9 USDC</p>
+        </article>
+        <article class="method" data-coin="btc">
+          <h3>Bitcoin <span>BTC · native SegWit</span></h3>
+          <img class="qr" src="assets/qr_btc.png" alt="Bitcoin address QR">
+          <code class="addr" data-addr>bc1qfe0kcg0x2ed3srfxe8ud29eltdhdnp4atxkr4c</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Amount: ~$9 equivalent at send time</p>
+        </article>
+        <article class="method" data-coin="eth">
+          <h3>Ethereum <span>ETH · ERC-20</span></h3>
+          <img class="qr" src="assets/qr_eth.png" alt="Ethereum address QR">
+          <code class="addr" data-addr>0x861A4AcbF8a2fDCAAC14D6eBd332C55cA0d5B4cE</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Amount: ~$9 equivalent at send time</p>
+        </article>
+        <article class="method" data-coin="ltc">
+          <h3>Litecoin <span>LTC · native SegWit</span></h3>
+          <img class="qr" src="assets/qr_ltc.png" alt="Litecoin address QR">
+          <code class="addr" data-addr>ltc1q6qe0ksnavepu3v85grkjmqrldqd4mlhq5cmud4</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Amount: ~$9 equivalent at send time</p>
+        </article>
+        <article class="method" data-coin="sol">
+          <h3>Solana <span>SOL</span></h3>
+          <img class="qr" src="assets/qr_sol.png" alt="Solana address QR">
+          <code class="addr" data-addr>AUPgksspiWb2kwe2APsqLdba3mT955x6q1BThJJCLihh</code>
+          <button class="btn small copy" data-copy>Copy address</button>
+          <p class="note">Amount: ~$9 equivalent at send time</p>
+        </article>
+      </div>
+
+      <div class="deliver">
+        <ol>
+          <li>Send payment to one of the addresses above. Double-check the address and network.</li>
+          <li>Email your <strong>transaction hash</strong> (plus the email address to deliver to) to <a href="mailto:alexcarter.ops@tutamail.com?subject=CSV%20Cleanup%20Kit%20order">alexcarter.ops@tutamail.com</a>.</li>
+          <li>We verify the transaction and send <code>package.zip</code>. Usually within the hour; always within 24 hours.</li>
+        </ol>
+        <p class="note">Refund: if the script fails to run as documented on the supplied sample, email within 7 days for a full refund to the sending address.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <h3>Do I need to install anything?</h3>
+      <p>No. Python 3.8+ and the standard library only.</p>
+      <h3>What counts as a duplicate?</h3>
+      <p>Two rows that match exactly after whitespace trimming (and after email lowercasing when <code>--lower-emails</code> is passed) are dropped when <code>--dedupe</code> is set.</p>
+      <h3>Does it validate emails or phone numbers?</h3>
+      <p>No. It cleans formatting. It does not verify addresses or merge columns.</p>
+      <h3>Honest limits</h3>
+      <p>The first row is treated as the header. Dedupe is whole-row only. Input is UTF-8 (a UTF-8 BOM is tolerated).</p>
+      <h3>Why crypto only?</h3>
+      <p>It is the lowest-friction checkout we can run today. Card checkout is coming.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Bench Works · <a href="mailto:alexcarter.ops@tutamail.com">alexcarter.ops@tutamail.com</a></div>
+</footer>
+<script src="pay.js"></script>
+</body>
+</html>

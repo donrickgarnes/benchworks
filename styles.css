@@ -1,0 +1,66 @@
+:root {
+  --bg: #0e0f11;
+  --panel: #16181c;
+  --line: #2a2e35;
+  --ink: #e8e6e1;
+  --muted: #9aa0a8;
+  --copper: #d08a4a;
+  --steel: #8fb3c7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+a { color: var(--copper); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+code { color: #e9d6bf; }
+.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(14,15,17,.92); backdrop-filter: blur(6px); z-index: 5; }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { font-weight: 700; letter-spacing: .04em; color: var(--copper); }
+nav a { color: var(--muted); margin-left: 22px; text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--ink); }
+.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); background: radial-gradient(1100px 420px at 18% -10%, rgba(208,138,74,.16), transparent 60%); }
+.kicker { color: var(--copper); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; margin: 0 0 14px; }
+h1 { font-size: clamp(34px, 5.6vw, 62px); line-height: 1.04; margin: 0 0 22px; letter-spacing: -.02em; }
+.lede { color: var(--muted); max-width: 660px; font-size: 18px; margin: 0 0 28px; }
+.lede.narrow { max-width: 720px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--panel); cursor: pointer; font-size: 15px; }
+.btn.primary { background: var(--copper); border-color: var(--copper); color: #14100c; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost:hover { border-color: var(--muted); }
+.btn.small { padding: 8px 12px; font-size: 13px; width: 100%; }
+.section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+.section.alt { background: #111317; }
+h2 { font-size: clamp(26px, 3.4vw, 38px); margin: 0 0 18px; letter-spacing: -.01em; }
+h3 { margin: 26px 0 8px; font-size: 18px; }
+h3 span { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 6px; }
+p { margin: 0 0 14px; }
+.price { font-size: 30px; font-weight: 700; color: var(--copper); margin-bottom: 18px; }
+.price span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.grid2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: start; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+ul.check, ul.plain { padding-left: 20px; margin: 0 0 10px; }
+ul.check li, ul.plain li { margin-bottom: 6px; }
+ul.check li::marker { color: var(--copper); }
+pre { background: #0a0b0d; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+.cover { margin: 0; }
+.cover img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+.methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0 30px; }
+@media (max-width: 880px) { .methods { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .methods { grid-template-columns: 1fr; } }
+.method { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; }
+.method h3 { margin: 0 0 12px; font-size: 16px; }
+.method .qr { width: 100%; max-width: 190px; background: #fff; padding: 8px; border-radius: 8px; display: block; margin: 0 auto 12px; }
+.addr { display: block; font-size: 12px; word-break: break-all; background: #0a0b0d; border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 10px; color: #e9d6bf; }
+.method .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.deliver { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; }
+.deliver ol { margin: 0 0 14px; padding-left: 20px; }
+.deliver li { margin-bottom: 8px; }
+.foot { padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
