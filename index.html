@@ -68,7 +68,7 @@
     <div class="wrap">
       <p class="kicker">Small tools, built clean.</p>
       <h1>Messy CSV out.<br>Clean CSV in one command.</h1>
-      <p class="lede">CSV Cleanup Kit is a single-file Python 3 tool for the exports your CRM, form builder, or shop backend hands you: stray spaces, blank rows, duplicate lines, mixed-case emails. No dependencies. No install. One command.</p>
+      <p class="lede">CSV Cleanup Kit is a single-file Python 3 tool for the exports your CRM, form builder, or shop backend hands you: stray spaces, blank rows, duplicate lines, mixed-case emails, broken dates, formatted phones, stripped ZIP codes, monthly files with shuffled columns. No dependencies. No install. Three commands.</p>
       <div class="cta">
         <a class="btn primary" href="https://benchworks.sell.app/product/csv-cleanup-kit">Buy now — $9</a>
         <a class="btn ghost" href="#demo">Try it in the browser</a>
@@ -83,20 +83,23 @@
         <h2>CSV Cleanup Kit</h2>
         <p class="price">$9 <span>USD · one-time · digital download</span></p>
         <ul class="check">
-          <li>Trims whitespace around every cell in every row</li>
-          <li>Drops completely blank rows</li>
-          <li>Optionally lowercases every cell containing <code>@</code></li>
-          <li>Optionally removes duplicate rows, compared after cleaning</li>
-          <li>Keeps your header row and writes clean UTF-8 CSV</li>
+          <li><strong>clean</strong> — trims cells, drops blank rows, collapses inner spaces, lowercases emails, dedupes whole rows or by key columns, drops empty columns, snake_cases headers, normalises dates to YYYY-MM-DD, strips phone formatting, left-pads stripped ZIPs/SKUs, reads cp1252 or UTF-8 and sniffs <code>, ; tab |</code> delimiters</li>
+          <li><strong>merge</strong> — stacks monthly files by column name, adds a <code>SourceFile</code> column, blank-fills missing columns, warns or aborts on header mismatch, dedupes across files</li>
+          <li><strong>report</strong> — profiles a CSV before you touch it: blanks, uniques, duplicates, column kind (email/phone/number/date/text), leading-zero values, header problems</li>
+          <li>Every command can write a JSON summary of exactly what changed — nothing silently altered</li>
+          <li>Values are never converted to numbers: <code>00721</code> and <code>00721</code> stay intact</li>
         </ul>
         <h3>What you get</h3>
         <ul class="plain">
-          <li><code>clean_data.py</code> — single-file Python 3 CLI, standard library only</li>
-          <li><code>README.md</code> — usage, flags, examples, limits</li>
-          <li><code>sample_messy.csv</code> — sample input to try it on</li>
-          <li><code>tests/test_clean.py</code> — functional test that prints <code>PASS</code></li>
+          <li><code>csvkit.py</code> — the tool: clean, merge, report. Single file, Python 3.8+, standard library only</li>
+          <li><code>clean_data.py</code> — compatibility wrapper for the original one-command usage</li>
+          <li><code>README.md</code> — every flag, worked example, limits, date formats recognised</li>
+          <li><code>sample_messy.csv</code> — dirty sample to try everything on</li>
+          <li><code>tests/test_csvkit.py</code> + <code>tests/test_clean.py</code> — 13 functional tests, no framework needed</li>
         </ul>
-        <pre><code>python clean_data.py input.csv output.csv --dedupe --lower-emails</code></pre>
+        <pre><code>python csvkit.py report sample_messy.csv
+python csvkit.py clean sample_messy.csv clean.csv --dedupe --lower-emails --date-cols signup_date
+python csvkit.py merge all.csv jan.csv feb.csv mar.csv --dedupe --report merge.json</code></pre>
         <p>Write-up with a worked example: <a href="https://dev.to/benchworks/csv-cleanup-kit-one-stdlib-only-python-file-for-messy-exports-2h0f">CSV Cleanup Kit on dev.to</a>.</p>
       </div>
       <figure class="cover">
